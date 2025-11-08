@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batman Study & Todo App</title>
+    <meta name="description" content="A Batman-themed productivity app with todo list, study timer, notes, and AI chatbot">
+    <meta name="keywords" content="todo, study timer, batman, productivity, notes, chatbot">
+    
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --batman-yellow: #FFD700;
+            --batman-dark: #1a1a1a;
+            --batman-gray: #2d2d2d;
+            --batman-light-gray: #404040;
+        }
+    }
+
+    @layer base {
+        body {
+            @apply bg-[#1a1a1a] text-gray-100 font-sans;
+        }
+    }
+
+    @layer components {
+        .btn-batman {
+            @apply bg-[#FFD700] text-[#1a1a1a] px-4 py-2 rounded font-bold hover:bg-yellow-400 transition-colors;
+        }
+        
+        .card-batman {
+            @apply bg-[#2d2d2d] rounded-lg p-4 border border-[#404040] shadow-lg;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="utils/firebaseConfig.js"></script>
+    <script type="text/babel" src="components/AuthForm.js"></script>
+    <script type="text/babel" src="components/TodoList.js"></script>
+    <script type="text/babel" src="components/StudyTimer.js"></script>
+    <script type="text/babel" src="components/StickyNotes.js"></script>
+    <script type="text/babel" src="components/ChatBot.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
